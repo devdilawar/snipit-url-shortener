@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Links — SnipIt{% endblock %}
+{% set active_page = 'links' %}
+
+{% block content %}
+<section class="page-header">
+  <h1 class="page-header__title">My Links</h1>
+  <p class="page-header__subtitle">Your Shortened Link.</p>
+</section>
+
+<section class="links-wrap">
+  {% if urls %}
+  <div class="links-table">
+    <div class="links-table__row links-table__row--head">
+      <span>Original URL</span>
+      <span>Short Link</span>
+      <span>Clicks</span>
+      <span>Created</span>
+      <span></span>
+    </div>
+
+    {% for item in urls %}
+    <div class="links-table__row">
+      <span class="links-table__original" title="{{ item.original_url }}">{{ item.original_url }}</span>
+      <a href="/{{ item.short_code }}" target="_blank" class="links-table__short">{{ base_url }}/{{ item.short_code }}</a>
+      <span class="links-table__clicks">{{ item.clicks }}</span>
+      <span class="links-table__date">{{ item.created_at.strftime('%d %b %Y') }}</span>
+      <button
+        type="button"
+        class="links-table__copy"
+        data-url="{{ base_url }}/{{ item.short_code }}"
+        onclick="copyLink(this)"
+      >Copy</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p class="empty-state__title">No links yet</p>
+    <p class="empty-state__text">Shorten your first URL from the home page to see it here.</p>
+    <a href="/#shorten" class="empty-state__cta">Shorten a URL</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function copyLink(btn) {
+    const url = btn.getAttribute('data-url');
+    navigator.clipboard.writeText(url);
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => (btn.textContent = original), 1500);
+  }
+</script>
+{% endblock %}

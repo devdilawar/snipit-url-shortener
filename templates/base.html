@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}SnipIt{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+
+    <a href="/" class="navbar__brand">
+      <span class="navbar__brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 15L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 6L13.5 3.5C15.1569 1.84315 17.8431 1.84315 19.5 3.5V3.5C21.1569 5.15685 21.1569 7.84315 19.5 9.5L17 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M13 18L10.5 20.5C8.84315 22.1569 6.15685 22.1569 4.5 20.5V20.5C2.84315 18.8431 2.84315 16.1569 4.5 14.5L7 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="navbar__brand-text">Snip<em>It</em></span>
+    </a>
+
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="navbar__menu" id="navMenu">
+      <ul class="navbar__links">
+        <li><a href="/" class="navbar__link {% if active_page == 'home' %}is-active{% endif %}">Home</a></li>
+        <li><a href="/links" class="navbar__link {% if active_page == 'links' %}is-active{% endif %}">My Links</a></li>
+        <li><a href="/stats" class="navbar__link {% if active_page == 'stats' %}is-active{% endif %}">Analytics</a></li>
+        <li><a href="/about" class="navbar__link {% if active_page == 'about' %}is-active{% endif %}">About</a></li>
+      </ul>
+      <a href="/#shorten" class="navbar__cta">Shorten a URL</a>
+    </div>
+
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

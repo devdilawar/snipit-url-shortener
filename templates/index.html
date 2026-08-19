@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}SnipIt — Shorten your links{% endblock %}
+{% set active_page = 'home' %}
+
+{% block content %}
+<header class="hero" id="shorten">
+  <!-- <span class="hero__eyebrow">Free &amp; instant</span> -->
+
+  <h1 class="hero__title">Shorten Your URLs  <em>Instantly</em></h1>
+  <p class="hero__subtitle">Transform long URLs into simple links</p>
+
+  <form class="shorten-form" id="shortenForm">
+    <div class="shorten-form__row">
+      <input
+        type="url"
+        name="original_url"
+        id="originalUrl"
+        class="shorten-form__input"
+        placeholder="Paste your long URL here..."
+        required
+      >
+      <button type="submit" class="shorten-form__submit">Shorten</button>
+    </div>
+  </form>
+
+  <div class="shorten-result" id="shortenResult">
+    Your shortened URL will appear here
+  </div>
+</header>
+{% endblock %}

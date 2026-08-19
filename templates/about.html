@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About — SnipIt{% endblock %}
+{% set active_page = 'about' %}
+
+{% block content %}
+<section class="about-page">
+  <!-- <span class="hero__eyebrow">About SnipIt</span> -->
+  <h1 class="page-header__title">Short links, made simple</h1>
+  <p class="about-page__text">
+    Turn long URLs into short, shareable links
+  </p>
+
+  <div class="about-page__grid">
+    <div class="about-card">
+      <h3 class="about-card__title">Fast</h3>
+      <p class="about-card__text">Links are generated instantly with a unique short code.</p>
+    </div>
+    <div class="about-card">
+      <h3 class="about-card__title">Trackable</h3>
+      <p class="about-card__text">See how many times each of your links has been clicked.</p>
+    </div>
+    <div class="about-card">
+      <h3 class="about-card__title">Simple</h3>
+      <p class="about-card__text">No clutter, no accounts just paste and shorten.</p>
+    </div>
+  </div>
+
+  <a href="/#shorten" class="empty-state__cta">Shorten your first link</a>
+</section>
+{% endblock %}

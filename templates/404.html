@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link not found — SnipIt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  .not-found {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .not-found__code {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 8vw, 84px);
+    font-weight: 700;
+    color: var(--color-blue);
+    line-height: 1;
+    margin: 0;
+  }
+  .not-found__title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    color: var(--color-blue-deep);
+    margin: 12px 0 8px;
+  }
+  .not-found__text {
+    color: var(--color-muted);
+    font-size: 15px;
+    max-width: 360px;
+    margin: 0 0 28px;
+  }
+  .not-found__link {
+    text-decoration: none;
+    background: var(--color-blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 12px 24px;
+    border-radius: 9px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .not-found__link:hover {
+    background: var(--color-blue-deep);
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__brand">
+      <span class="navbar__brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 15L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 6L13.5 3.5C15.1569 1.84315 17.8431 1.84315 19.5 3.5V3.5C21.1569 5.15685 21.1569 7.84315 19.5 9.5L17 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M13 18L10.5 20.5C8.84315 22.1569 6.15685 22.1569 4.5 20.5V20.5C2.84315 18.8431 2.84315 16.1569 4.5 14.5L7 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="navbar__brand-text">Snip<em>It</em></span>
+    </a>
+  </div>
+</nav>
+
+<div class="not-found">
+  <p class="not-found__code">404</p>
+  <h1 class="not-found__title">This link doesn't exist</h1>
+  <p class="not-found__text">The short URL you followed is invalid or has expired.</p>
+  <a href="/" class="not-found__link">Go back home</a>
+</div>
+
+</body>
+</html>
